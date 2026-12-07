@@ -32,7 +32,37 @@ label{font-size:14px;font-weight:700;display:block;margin-bottom:6px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
+<body class="locked">
+<style>
+body.locked{overflow:hidden}
+.gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;padding:20px;overflow:auto}
+.gate[hidden]{display:none}
+.gcard{width:min(460px,100%);padding:32px 28px 24px;text-align:center}
+.gcard .logo{width:84px;height:84px;margin:0 auto 10px;display:block}
+.gcard h1{font-size:36px;margin:4px 0 10px}
+.gsub{font-weight:700;font-size:17px;margin:0 0 18px}
+.feat{display:flex;gap:12px;align-items:center;text-align:left;border:var(--bw) solid var(--ink);border-radius:16px;padding:12px 16px;margin-bottom:12px;background:var(--soft);font-size:16px}
+.feat svg{flex:none;width:26px;height:26px}
+#gbtn{width:100%;min-height:62px;margin-top:8px;font-size:19px;display:flex;align-items:center;justify-content:center;gap:12px;border-radius:20px;box-shadow:6px 6px 0 var(--sh);background:var(--card)}
+#gbtn:disabled{opacity:.6}
+.gnote{font-size:13px;color:var(--mute);margin:16px 0 0}
+.gmsg{color:#c0503c;font-weight:700;font-size:14px;min-height:1.4em;margin:10px 0 0}
+.acct{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px}
+.acct button{min-height:38px;font-size:14px}
+</style>
+<div class="gate" id="gate">
+  <div class="gcard stk">
+    <svg class="logo" viewBox="0 0 76 76" aria-hidden="true"><rect x="4" y="4" width="68" height="68" rx="18" fill="var(--card)" stroke="var(--ink)" stroke-width="4"/><rect x="18" y="16" width="40" height="44" rx="6" fill="var(--blue)" stroke="var(--ink)" stroke-width="4"/><path d="M27 16v44" stroke="var(--ink)" stroke-width="4"/><circle cx="43" cy="33" r="7" fill="var(--yel)" stroke="var(--ink)" stroke-width="3.5"/><path d="M43 29.5v7M39.5 33h7M35 50h15" stroke="var(--ink)" stroke-width="3.5" stroke-linecap="round"/></svg>
+    <h1>教檢讀書紀錄</h1>
+    <p class="gsub">先用 Google 帳號登入，開始今天的進度</p>
+    <div class="feat"><svg viewBox="0 0 26 26"><rect x="3" y="4" width="20" height="19" rx="4" fill="var(--yel)" stroke="var(--ink)" stroke-width="2.2"/><path d="M3 10h20M9 2v5M17 2v5" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/></svg>每天的任務、讀書時數，一目了然</div>
+    <div class="feat"><svg viewBox="0 0 26 26"><rect x="3" y="3" width="20" height="20" rx="5" fill="var(--blue)" stroke="var(--ink)" stroke-width="2.2"/><path d="M7 18l4-5 3 3 5-7" fill="none" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>考古題成績自動判斷過不過關</div>
+    <div class="feat"><svg viewBox="0 0 26 26"><path d="M7 20h12a5 5 0 0 0 0-10 7 7 0 0 0-13.4 1.6A4.3 4.3 0 0 0 7 20z" fill="var(--pink)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/></svg>換手機、用電腦，登入就回來了</div>
+    <button type="button" id="gbtn"><svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gtxt">載入中…</span></button>
+    <p class="gmsg" id="gmsg" role="alert"></p>
+    <p class="gnote">登入只用來辨識你是誰；你的紀錄只有你自己看得到。</p>
+  </div>
+</div>
 
 <style>
 .hero{padding:clamp(20px,3.5vw,40px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center}
@@ -283,9 +313,13 @@ td small{display:block;font-size:12px;color:var(--mute)}
   <h2>讀書紀錄</h2>
   <div class="list stk" id="list"></div>
   <p class="foot" id="savestate">紀錄會自動儲存。</p>
+  <div class="acct"><span class="foot" style="margin:0"><span id="who"></span>這是你的讀書紀錄。</span><button type="button" id="logout">登出</button></div>
 </div></section>
 <div class="toast" id="toast"><span id="tmsg"></span><button type="button" id="tundo" hidden>復原</button></div>
 
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
 {
 const SUBJ={common:["國語文能力測驗","教育理念與實務"],mid:["學習者發展與適性輔導","課程教學與評量"],ele:["兒童發展與輔導","國民小學課程教學與評量","數學能力測驗"],kid:["幼兒發展與輔導","幼兒園課程教保與評量"],sped:["特殊教育學生評量與輔導","特殊教育課程教材與教法"]};
@@ -575,21 +609,38 @@ $("cheer").textContent=CHEERS[new Date().getDate()%CHEERS.length];
 all();
 setInterval(()=>{if($("fd").value<today()&&!document.activeElement.matches("input"))$("fd").value=today();renderBoard()},60000);
 
-// cloud sync
-(async()=>{
-  if(!window.claude||!claude.use)return;
-  try{
-    const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
-    if(!d||!u)return;
-    const id=await u.id();if(!id)return;
-    db=d;docRef=db.collection("data/users/"+id).doc("tqa");
-    const snap=await docRef.get();
-    const data=snap&&(snap.data?snap.data():snap);
-    if(data&&data.state){const r=JSON.parse(data.state);if(r&&Array.isArray(r.logs)&&(r.logs.length+Object.keys(r.done||{}).length+(r.exams||[]).length>=S.logs.length+Object.keys(S.done).length+S.exams.length||!S.logs.length)){S=Object.assign(S,r);mig();try{localStorage.setItem("tqa-log",JSON.stringify(S))}catch(e){}all()}else save()}
-    else if(S.logs.length)save();
-    $("savestate").textContent="已連上雲端，紀錄會跟著你的帳號，換裝置也看得到。";
-  }catch(e){$("savestate").textContent="目前只存在這台裝置的瀏覽器裡。"}
-})();
+// ---- Firebase 登入與雲端同步
+const fbConfig={apiKey:"AIzaSyAuoJlHDt_V7KTdZ2WlFUb1cMp79WVxHeU",authDomain:"tqa-study.firebaseapp.com",projectId:"tqa-study",storageBucket:"tqa-study.firebasestorage.app",messagingSenderId:"434675106546",appId:"1:434675106546:web:8c007ae0c1f515d0f8c66b"};
+const gate=$("gate"),gbtn=$("gbtn"),gmsg=$("gmsg");
+function gateBusy(b,t){gbtn.disabled=b;$("gtxt").textContent=t||"使用 Google 帳號登入"}
+if(!window.firebase){gmsg.textContent="登入元件載入失敗，請檢查網路後重新整理。";gateBusy(true,"無法登入")}
+else{
+  firebase.initializeApp(fbConfig);
+  const auth=firebase.auth(),fs=firebase.firestore();
+  const prov=new firebase.auth.GoogleAuthProvider();prov.setCustomParameters({prompt:"select_account"});
+  gbtn.addEventListener("click",async()=>{gateBusy(true,"登入中…");gmsg.textContent="";
+    try{await auth.signInWithPopup(prov)}
+    catch(e){if(/popup-blocked|operation-not-supported|cancelled-popup/.test(e.code||"")){try{await auth.signInWithRedirect(prov);return}catch(x){e=x}}
+      gateBusy(false);gmsg.textContent=e.code==="auth/popup-closed-by-user"?"登入視窗被關掉了，再試一次吧。":e.code==="auth/unauthorized-domain"?"這個網址還沒加進 Firebase 的授權網域。":"登入失敗："+(e.code||e.message)}});
+  auth.getRedirectResult().catch(e=>{gmsg.textContent="登入失敗："+(e.code||e.message)});
+  $("logout").addEventListener("click",async()=>{await auth.signOut();try{localStorage.removeItem("tqa-log")}catch(e){}location.reload()});
+  auth.onAuthStateChanged(async u=>{
+    if(!u){docRef=null;gate.hidden=false;document.body.classList.add("locked");gateBusy(false);return}
+    gateBusy(true,"讀取你的紀錄…");
+    try{
+      docRef=fs.collection("users").doc(u.uid);
+      if(S.uid&&S.uid!==u.uid){S={cat:"ele",exam:"2027-06-05",goal:10,logs:[],done:{},moved:{},exams:[],v:4}}
+      const snap=await docRef.get(),data=snap.exists?snap.data():null;
+      if(data&&data.state){const r=JSON.parse(data.state);if(r&&Array.isArray(r.logs)){S=Object.assign(S,r);mig()}}
+      S.uid=u.uid;
+      if(!data)save();else try{localStorage.setItem("tqa-log",JSON.stringify(S))}catch(e){}
+      all();
+      $("who").textContent=(u.displayName||u.email||"已登入")+"，";
+      $("savestate").textContent="已連上雲端，換手機、用電腦，登入就回來了。";
+      gate.hidden=true;document.body.classList.remove("locked");
+    }catch(e){gateBusy(false);gmsg.textContent="讀取資料失敗："+(e.code||e.message)+"（請確認 Firestore 已建立、規則已發布）"}
+  });
+}
 }
 </script>
 </body>
