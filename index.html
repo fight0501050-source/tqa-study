@@ -143,7 +143,7 @@ body.locked{overflow:hidden}
 .strip button.cur{outline:3px solid var(--yel);outline-offset:2px}
 .strip button.sel{background:var(--yel)}
 .pleg{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:12px;font-size:13px;color:var(--mute)}
-@media(max-width:600px){.strip{grid-template-columns:repeat(7,minmax(0,1fr))}.tasks li{flex-wrap:wrap}.tag{order:-1}}
+@media(max-width:600px){.strip{grid-template-columns:repeat(6,minmax(0,1fr))}.strip button{font-size:12px}}
 .dtabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin-top:16px}
 .dtabs button{min-height:72px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:14px;box-shadow:3px 3px 0 var(--sh)}
 .dtabs b{font-size:15px}.dtabs span{font-family:Huninn,sans-serif;font-weight:400;font-size:13px}.dtabs em{font-style:normal;font-size:11px;color:var(--mute);font-weight:500;min-height:1.2em}
@@ -162,7 +162,16 @@ body.locked{overflow:hidden}
 .overdue{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;padding:10px 14px;border:var(--bw) dashed var(--ink);border-radius:16px;font-size:15px}
 .overdue[hidden]{display:none}
 .tasks li.free{cursor:default;border-style:dashed;color:var(--mute)}
-@media(max-width:600px){.dtabs{gap:4px}.dtabs button{min-height:64px;border-radius:10px;box-shadow:2px 2px 0 var(--sh)}.dtabs b{font-size:13px}}
+@media(max-width:600px){
+ .dtabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding:2px 6px 8px 2px;margin-right:-8px}
+ .dtabs button{flex:0 0 64px;scroll-snap-align:start;min-height:68px;border-radius:12px;box-shadow:2px 2px 0 var(--sh)}
+ .dtabs b{font-size:14px}.dtabs em{font-size:11px;white-space:nowrap}
+ .tasks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px 12px;align-items:start}
+ .tasks li .box{grid-row:1/span 3}
+ .tasks li .tag{justify-self:start;order:0}
+ .tasks li .pp{justify-self:start;margin-top:2px}
+ .tasks li.logq,.tasks li.free{display:flex}
+}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap stk plan">
   <div class="phead">
@@ -196,7 +205,7 @@ body.locked{overflow:hidden}
         <button type="button" id="tstart">開始</button>
         <button type="button" id="tstop" disabled>停止並填入</button>
       </div>
-      <div class="mute" id="tinfo">按開始，讀完按停止，分鐘數會自動填進左邊。</div>
+      <div class="mute" id="tinfo">按開始，讀完按停止，分鐘數會自動填進記錄表。</div>
     </div>
   </div>
 </div></section>
@@ -224,8 +233,8 @@ body.locked{overflow:hidden}
 <style>
 .two{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px}
 .two>div{padding:22px}
-.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,minmax(0,1fr));gap:4px;overflow-x:auto;padding:2px 2px 6px}
-.heat i{width:clamp(12px,2.4vw,19px);aspect-ratio:1;border-radius:5px;background:var(--soft);border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent)}
+.heat{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);grid-template-rows:repeat(7,auto);gap:4px;padding:2px 2px 6px;max-width:520px}
+.heat i{width:100%;aspect-ratio:1;border-radius:5px;background:var(--soft);border:1.5px solid color-mix(in srgb,var(--ink) 25%,transparent)}
 .heat i.l1{background:var(--g1)}.heat i.l2{background:var(--g2)}.heat i.l3{background:var(--g3)}.heat i.l4{background:var(--g4)}
 .heat i.today{border:2.5px solid var(--ink)}
 .legend{display:flex;gap:6px;align-items:center;font-size:13px;color:var(--mute);margin-top:10px}
@@ -243,6 +252,7 @@ body.locked{overflow:hidden}
 
 <style>
 .badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+@media(max-width:600px){.badges{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bd{padding:10px 6px;border-radius:16px}.bd svg{width:40px;height:40px}.bd b{font-size:13px}.bd span{font-size:11px}.bd.got{box-shadow:3px 3px 0 var(--sh)}}
 .bd{border-radius:20px;padding:14px;border:var(--bw) dashed var(--mute);text-align:center;color:var(--mute)}
 .bd svg{width:54px;height:54px;display:block;margin:0 auto 6px}
 .bd b{display:block;font-size:15px}.bd span{font-size:13px}
@@ -275,7 +285,19 @@ td.low{color:#c0503c;font-weight:700}td.mid{color:#b07d12;font-weight:700}
 td small{display:block;font-size:12px;color:var(--mute)}
 .x{width:40px;min-height:40px;padding:0;box-shadow:2px 2px 0 var(--sh)}
 @media(max-width:760px){.egrid{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){#eform{grid-template-columns:minmax(0,1fr)}}
+.sh{display:none}
+@media(max-width:600px){
+ #eform{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lg{display:none}.sh{display:inline}
+ .scroll{overflow:visible}
+ #etable table,#etable tbody{display:block}#etable thead{display:none}
+ #etable tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 10px;border:var(--bw) solid var(--ink);border-radius:16px;padding:12px 14px;margin-bottom:12px;background:var(--soft);position:relative}
+ #etable td{border:0;padding:0;text-align:left}
+ #etable td[data-l]::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:500}
+ #etable td.en{grid-column:1/-1;font-weight:700;padding-right:48px}
+ #etable td.res{grid-column:1/-1;margin-top:4px}
+ #etable td.del{position:absolute;top:8px;right:8px}
+}
 </style>
 <section class="band" style="padding-top:0"><div class="wrap stk exam">
   <div class="ehead"><h2>考古題成績</h2><span class="verdict" id="enow">還沒有成績</span></div>
@@ -303,7 +325,7 @@ td small{display:block;font-size:12px;color:var(--mute)}
 .it .m{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
 .it button{padding:0;width:40px;min-height:40px;font-size:18px;box-shadow:2px 2px 0 var(--sh)}
 .empty{padding:28px;text-align:center;color:var(--mute)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140px);background:var(--card);border:var(--bw) solid var(--ink);box-shadow:5px 5px 0 var(--sh);padding:12px 16px;border-radius:18px;display:flex;gap:12px;align-items:center;transition:transform .3s;max-width:92vw;z-index:9;font-weight:700}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140px);background:var(--card);border:var(--bw) solid var(--ink);box-shadow:5px 5px 0 var(--sh);padding:12px 16px;border-radius:18px;display:flex;gap:12px;align-items:center;transition:transform .3s;width:max-content;max-width:min(92vw,520px);z-index:9;font-weight:700}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .toast button{background:var(--yel);min-height:38px}
 .foot{font-size:13px;color:var(--mute);margin-top:14px}
@@ -320,6 +342,7 @@ td small{display:block;font-size:12px;color:var(--mute)}
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>if(!window.firebase||!firebase.firestore){var b="https://cdn.jsdelivr.net/npm/firebase@10.12.2/";["firebase-app-compat.js","firebase-auth-compat.js","firebase-firestore-compat.js"].forEach(function(f){document.write('<script src="'+b+f+'"><\/script>')})}</script>
 <script>
 {
 const SUBJ={common:["國語文能力測驗","教育理念與實務"],mid:["學習者發展與適性輔導","課程教學與評量"],ele:["兒童發展與輔導","國民小學課程教學與評量","數學能力測驗"],kid:["幼兒發展與輔導","幼兒園課程教保與評量"],sped:["特殊教育學生評量與輔導","特殊教育課程教材與教法"]};
@@ -332,11 +355,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const $=id=>document.getElementById(id);
 const today=()=>ymd(new Date());
 
-let S={cat:"ele",exam:"2027-06-05",goal:10,logs:[],done:{},v:4};
+let S={cat:"ele",exam:"2027-06-05",goal:10,logs:[],done:{},v:5};
 let sel=null,db=null,docRef=null,saveT=null,lastDel=null;
 try{const l=JSON.parse(localStorage.getItem("tqa-log")||"null");if(l&&Array.isArray(l.logs))S=Object.assign(S,l)}catch(e){}
 
-function mig(){if(!S.done)S.done={};if(!S.moved)S.moved={};if(!Array.isArray(S.exams))S.exams=[];if(S.v!==4){if(S.v!==3){S.cat="ele";if(S.goal===15)S.goal=10}S.done={};S.v=4}}mig();
+function mig(){if(!S.done)S.done={};if(!S.moved)S.moved={};if(!Array.isArray(S.exams))S.exams=[];if(S.v!==4){if(S.v!==3){S.cat="ele";if(S.goal===15)S.goal=10}S.done={};S.v=4}if(S.v===4){for(const o of [S.done,S.moved])for(const k in o)if(+k.split("-")[0]<6)delete o[k];S.v=5}}mig();
 const subjects=()=>SUBJ.common.concat(SUBJ[S.cat]||[]);
 const hrs=m=>(m/60).toFixed(m%60?1:0);
 
@@ -427,12 +450,12 @@ const TAGC={"理念":"var(--blue2)","兒發":"var(--pink)","課程":"var(--yel)"
 const PSTART=new Date(2026,11,7);
 const H="假日",W="平日零碎";
 const PLAN=[
-["打底","《教育哲學》上半",[["理念","讀《教育哲學》前半，看圖像化重點就好，不用做筆記",H],["數學","通關寶典第一單元：看觀念＋做例題",H],["理念","阿摩：教育哲學相關題 10 題",W],["國文","阿摩：國文考古題，有空就寫 10 題",W]]],
-["打底","《教育哲學》下半",[["理念","讀完《教育哲學》",H],["數學","第一單元：寫練習題",H],["理念","阿摩：教育哲學題，錯的按收藏",W],["國文","阿摩：國文 10 題 × 2 次",W]]],
-["打底","《教育社會學》上半",[["理念","讀《教育社會學》前半",H],["數學","第二單元：看觀念＋做例題",H],["兒發","阿摩：兒童發展與輔導 20 題，讓教心保溫",W],["國文","阿摩：國文 10 題 × 2 次",W]]],
-["打底","《教育社會學》下半（跨年週，量少一點）",[["理念","讀完《教育社會學》",H],["數學","第二單元：寫練習題",H],["理念","阿摩：教育社會學題",W]]],
-["打底","《課程發展》上半",[["課程","讀《課程發展》前半",H],["數學","第三單元：看觀念＋做例題",H],["課程","阿摩：課程教學與評量題",W],["國文","阿摩：國文 10 題 × 2 次",W]]],
-["打底","《課程發展》下半＋教學原理",[["課程","讀完《課程發展》",H],["課程","開始讀教學原理與評量（雲端沒有，要另外找教材）",H],["數學","第三單元：寫練習題",H],["課程","阿摩：課程教學與評量題",W]]],
+["打底","《課程發展》下半（上半已讀完）",[["課程","讀完《課程發展》下半，看圖像化重點就好，不用做筆記",H],["數學","通關寶典第一單元：看觀念＋做例題",H],["課程","阿摩：課程教學與評量題 10 題",W],["國文","阿摩：國文考古題，有空就寫 10 題",W]]],
+["打底","教學原理與評量",[["課程","讀教學原理與評量（雲端沒有，要另外找教材）",H],["數學","第一單元：寫練習題",H],["課程","阿摩：課程教學與評量題，錯的按收藏",W],["國文","阿摩：國文 10 題 × 2 次",W]]],
+["打底","《教育哲學》上半",[["理念","讀《教育哲學》前半，看圖像化重點就好",H],["數學","第二單元：看觀念＋做例題",H],["理念","阿摩：教育哲學相關題 10 題",W],["兒發","阿摩：兒童發展與輔導 20 題，讓教心保溫",W]]],
+["打底","《教育哲學》下半（跨年週，量少一點）",[["理念","讀完《教育哲學》",H],["數學","第二單元：寫練習題",H],["理念","阿摩：教育哲學題，錯的按收藏",W]]],
+["打底","《教育社會學》上半",[["理念","讀《教育社會學》前半",H],["數學","第三單元：看觀念＋做例題",H],["理念","阿摩：教育社會學題",W],["國文","阿摩：國文 10 題 × 2 次",W]]],
+["打底","《教育社會學》下半",[["理念","讀完《教育社會學》",H],["數學","第三單元：寫練習題",H],["理念","阿摩：教育社會學題，錯的按收藏",W],["兒發","阿摩：兒童發展與輔導 20 題",W]]],
 ["打底","《班級經營》＋輔導原理",[["理念","讀《班級經營》",H],["兒發","讀輔導原理與諮商理論（雲端沒有，要另外找教材）",H],["數學","第四單元：看觀念＋練習",H],["兒發","阿摩：輔導相關題",W]]],
 ["打底","全科診斷週",[["全科","週六：照考試時間寫最近一年的考古題，五科都寫",H],["全科","週日：在阿摩對答案、看詳解，錯題按收藏，找出最弱的科目",H],["理念","用手機翻《教育相關效應》，一天看幾個效應就好",W]]],
 ["過年","春節輕量週（2/5 除夕）",[["全科","有空就在阿摩重寫收藏的錯題，沒空就好好過年",W]]]
@@ -454,6 +477,7 @@ PLAN.push(
 );
 let pw=null,pd=null,logq=null;
 const DN=["一","二","三","四","五","六","日"];
+const SHORT=s=>({"國語文能力測驗":"國文","教育理念與實務":"教育理念","兒童發展與輔導":"兒童發展","國民小學課程教學與評量":"課程教學","數學能力測驗":"數學"}[s]||s.replace(/能力測驗|與實務/,""));
 const SUBMAP={"理念":"教育理念與實務","兒發":"兒童發展與輔導","課程":"國民小學課程教學與評量","數學":"數學能力測驗","國文":"國語文能力測驗"};
 const MAXA=PLAN.length*7-1;
 const todayAbs=()=>Math.floor((parse(today())-PSTART)/864e5);
@@ -500,6 +524,7 @@ function renderPlan(){
     let h=`<li class="${d?"done":""}${x.r?" rem":""}" data-k="${x.k}" role="checkbox" aria-checked="${!!d}" tabindex="0"><span class="box">${d?CK:""}</span><span class="tag" style="background:${TAGC[x.g]}">${x.g}</span><span class="tx">${esc(x.t)}<small>${x.w===H?"假日時段":"零碎時間（手機就能做）"}</small>${mv}</span>${a<MAXA?`<button type="button" class="pp" data-pp="${x.k}">順延到明天</button>`:""}</li>`;
     if(logq===x.k&&d){const sj=SUBMAP[x.g];h+=`<li class="logq" data-q="${x.k}"><span>順便記錄時間？</span><select id="qs" aria-label="科目">${subjects().map(s=>`<option${s===sj?" selected":""}>${esc(s)}</option>`).join("")}</select><input id="qm" type="number" min="1" max="900" placeholder="分鐘" aria-label="讀了幾分鐘"><button type="button" id="qok">蓋章</button><button type="button" id="qno">略過</button></li>`}
     return h}).join(""):'<li class="free"><span class="tx">這天是彈性日：休息，或補前幾天沒做完的進度。</span></li>';
+  {const dt=$("dtabs"),sb=dt.querySelector(".sel");if(sb&&dt.scrollWidth>dt.clientWidth)dt.scrollLeft=Math.max(0,sb.offsetLeft-dt.offsetLeft-60)}
   $("strip").innerHTML=PLAN.map((p,w)=>{const s=addD(PSTART,w*7),[x,y]=wkStat(w);return`<button type="button" data-w="${w}" class="${w===cw?"cur":""}${w===pw?" sel":""}" aria-label="第 ${w+1} 週 ${esc(p[1])}"><i style="height:${x/y*100}%"></i><span>${md(s)}</span></button>`}).join("");
 }
 function toggleTask(k){
@@ -541,14 +566,14 @@ function judge(sc,ss){const v=ss.map(s=>+sc[s]||0),avg=v.reduce((a,b)=>a+b,0)/v.
   const why=[];if(avg<60)why.push("平均未滿 60");if(lo>=2)why.push("有 "+lo+" 科未滿 50");if(z)why.push("有科目 0 分");return{avg,ok:!why.length,why}}
 function renderExams(){
   const ss=subjects();
-  $("efields").innerHTML=ss.map((s,i)=>`<div><label for="es${i}">${esc(s)}</label><input id="es${i}" type="number" min="0" max="100" step="0.5" inputmode="decimal" required></div>`).join("");
+  $("efields").innerHTML=ss.map((s,i)=>`<div><label for="es${i}"><span class="lg">${esc(s)}</span><span class="sh">${esc(SHORT(s))}</span></label><input id="es${i}" type="number" min="0" max="100" step="0.5" inputmode="decimal" required></div>`).join("");
   const E=S.exams.slice().sort((a,b)=>a.d.localeCompare(b.d)||a.t-b.t);
   if(!E.length){$("etable").innerHTML='<div class="empty">寫完第一份考古題後，把五科分數填進來，這裡會告訴你過不過得了關。</div>';$("echart").innerHTML="";$("elegend").innerHTML="";$("enow").textContent="還沒有成績";$("enow").className="verdict";return}
   const last=judge(E[E.length-1].sc,ss);
   $("enow").textContent=last.ok?`最近一次：通過（平均 ${last.avg.toFixed(1)}）`:`最近一次：還差一點（${last.why.join("、")}）`;
   $("enow").className="verdict "+(last.ok?"pass":"fail");
-  $("etable").innerHTML=`<table><thead><tr><th>考古題</th><th>日期</th>${ss.map(s=>`<th class="num">${esc(s.replace(/能力測驗|與實務|與輔導|課程教學與評量/,m=>m==="課程教學與評量"?"課程":""))}</th>`).join("")}<th class="num">平均</th><th>結果</th><th></th></tr></thead><tbody>${E.slice().reverse().map(e=>{const j=judge(e.sc,ss);return`<tr><td>${esc(e.name)}</td><td class="nw">${esc(e.d.slice(5).replace("-","/"))}</td>${ss.map(s=>{const v=e.sc[s];return`<td class="num${v!=null&&+v<50?" low":v!=null&&+v<60?" mid":""}">${v==null?"—":esc(v)}</td>`}).join("")}<td class="num"><b>${j.avg.toFixed(1)}</b></td><td>${j.ok?'<span class="pill pass">通過</span>':`<span class="pill fail">未過</span><small>${esc(j.why.join("、"))}</small>`}</td><td><button type="button" class="x" data-edel="${esc(e.id)}" aria-label="刪除這筆成績">×</button></td></tr>`}).join("")}</tbody></table>`;
-  $("elegend").innerHTML=ss.map((s,i)=>`<span><i style="background:${ECOL[i%5]}"></i>${esc(s)}</span>`).join("")+'<span><i style="background:var(--ink);height:4px"></i>平均</span><span><i style="border-top:2px dashed var(--ink);background:none"></i>60 分門檻</span>';
+  $("etable").innerHTML=`<table><thead><tr><th>考古題</th><th>日期</th>${ss.map(s=>`<th class="num">${esc(SHORT(s))}</th>`).join("")}<th class="num">平均</th><th>結果</th><th></th></tr></thead><tbody>${E.slice().reverse().map(e=>{const j=judge(e.sc,ss);return`<tr><td class="en">${esc(e.name)}</td><td class="nw" data-l="日期">${esc(e.d.slice(5).replace("-","/"))}</td>${ss.map(s=>{const v=e.sc[s];return`<td data-l="${esc(SHORT(s))}" class="num${v!=null&&+v<50?" low":v!=null&&+v<60?" mid":""}">${v==null?"—":esc(v)}</td>`}).join("")}<td class="num" data-l="平均"><b>${j.avg.toFixed(1)}</b></td><td class="res">${j.ok?'<span class="pill pass">通過</span>':`<span class="pill fail">未過</span><small>${esc(j.why.join("、"))}</small>`}</td><td class="del"><button type="button" class="x" data-edel="${esc(e.id)}" aria-label="刪除這筆成績">×</button></td></tr>`}).join("")}</tbody></table>`;
+  $("elegend").innerHTML=ss.map((s,i)=>`<span><i style="background:${ECOL[i%5]}"></i>${esc(SHORT(s))}</span>`).join("")+'<span><i style="background:var(--ink);height:4px"></i>平均</span><span><i style="border-top:2px dashed var(--ink);background:none"></i>60 分門檻</span>';
   drawChart();
 }
 function drawChart(){
@@ -629,7 +654,7 @@ else{
     gateBusy(true,"讀取你的紀錄…");
     try{
       docRef=fs.collection("users").doc(u.uid);
-      if(S.uid&&S.uid!==u.uid){S={cat:"ele",exam:"2027-06-05",goal:10,logs:[],done:{},moved:{},exams:[],v:4}}
+      if(S.uid&&S.uid!==u.uid){S={cat:"ele",exam:"2027-06-05",goal:10,logs:[],done:{},moved:{},exams:[],v:5}}
       const snap=await docRef.get(),data=snap.exists?snap.data():null;
       if(data&&data.state){const r=JSON.parse(data.state);if(r&&Array.isArray(r.logs)){S=Object.assign(S,r);mig()}}
       S.uid=u.uid;
