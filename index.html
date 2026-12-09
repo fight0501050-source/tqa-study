@@ -324,7 +324,7 @@ let S={cat:"ele",exam:"2027-06-05",goal:10,logs:[],done:{},v:5};
 let sel=null,db=null,docRef=null,saveT=null,lastDel=null;
 try{const l=JSON.parse(localStorage.getItem("tqa-log")||"null");if(l&&Array.isArray(l.logs))S=Object.assign(S,l)}catch(e){}
 
-function mig(){if(!S.done)S.done={};if(!S.moved)S.moved={};if(!Array.isArray(S.exams))S.exams=[];if(S.v!==4){if(S.v!==3){S.cat="ele";if(S.goal===15)S.goal=10}S.done={};S.v=4}if(S.v===4){for(const o of [S.done,S.moved])for(const k in o)if(+k.split("-")[0]<6)delete o[k];S.v=5}}mig();
+function mig(){if(!S.done)S.done={};if(!S.moved)S.moved={};if(!Array.isArray(S.exams))S.exams=[];if(!(S.v>=4)){if(S.v!==3){S.cat="ele";if(S.goal===15)S.goal=10}S.done={};S.v=4}if(S.v===4){for(const o of [S.done,S.moved])for(const k in o)if(+k.split("-")[0]<6)delete o[k];S.v=5}}mig();
 const subjects=()=>SUBJ.common.concat(SUBJ[S.cat]||[]);
 const hrs=m=>(m/60).toFixed(m%60?1:0);
 
