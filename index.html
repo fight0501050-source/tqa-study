@@ -155,7 +155,7 @@ label{font-size:14px;font-weight:700;display:block;margin-bottom:6px}
   <div class="overdue" id="overdue" hidden><span id="odtxt"></span><button type="button" id="odmove">全部移到今天</button></div>
   <ul class="tasks" id="tasks"></ul>
   <div class="strip" id="strip"></div>
-  <div class="pleg"><span>上面切換每一天；下面每格是一週，藍色高度＝完成比例</span><span>黃框＝現在這週</span><span>不做筆記：錯題用阿摩收藏代替錯題本</span></div>
+  <div class="pleg"><span>上面切換每一天；下面每格是一週，藍色高度＝完成比例</span><span>黃框＝現在這週</span><span>不做筆記：錯題用阿摩收藏代替錯題本</span><span>數學一次只讀 1～4 小節（約 10–17 頁），例題做完就停；實戰演練先寫單數題，雙數題留到考前複習</span></div>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -304,7 +304,7 @@ td small{display:block;font-size:12px;color:var(--mute)}
 <section class="band" style="padding-top:0"><div class="wrap">
   <h2>讀書紀錄</h2>
   <div class="list stk" id="list"></div>
-  <p class="foot" id="savestate">紀錄會自動存在這台裝置的瀏覽器裡。換手機、換瀏覽器或清除瀏覽器資料，紀錄就不會跟過去。</p>
+  <p class="foot" id="savestate">紀錄會自動儲存。</p>
 </div></section>
 <div class="toast" id="toast"><span id="tmsg"></span><button type="button" id="tundo" hidden>復原</button></div>
 
@@ -415,18 +415,19 @@ const TAGC={"理念":"var(--blue2)","兒發":"var(--pink)","課程":"var(--yel)"
 const PSTART=new Date(2026,11,7);
 const H="假日",W="平日零碎";
 const PLAN=[
-["打底","《課程發展》下半（上半已讀完）",[["課程","讀完《課程發展》下半，看圖像化重點就好，不用做筆記",H],["數學","通關寶典第一單元：看觀念＋做例題",H],["課程","阿摩：課程教學與評量題 10 題",W],["國文","阿摩：國文考古題，有空就寫 10 題",W]]],
-["打底","教學原理與評量",[["課程","讀教學原理與評量（雲端沒有，要另外找教材）",H],["數學","第一單元：寫練習題",H],["課程","阿摩：課程教學與評量題，錯的按收藏",W],["國文","阿摩：國文 10 題 × 2 次",W]]],
-["打底","《教育哲學》上半",[["理念","讀《教育哲學》前半，看圖像化重點就好",H],["數學","第二單元：看觀念＋做例題",H],["理念","阿摩：教育哲學相關題 10 題",W],["兒發","阿摩：兒童發展與輔導 20 題，讓教心保溫",W]]],
-["打底","《教育哲學》下半（跨年週，量少一點）",[["理念","讀完《教育哲學》",H],["數學","第二單元：寫練習題",H],["理念","阿摩：教育哲學題，錯的按收藏",W]]],
-["打底","《教育社會學》上半",[["理念","讀《教育社會學》前半",H],["數學","第三單元：看觀念＋做例題",H],["理念","阿摩：教育社會學題",W],["國文","阿摩：國文 10 題 × 2 次",W]]],
-["打底","《教育社會學》下半",[["理念","讀完《教育社會學》",H],["數學","第三單元：寫練習題",H],["理念","阿摩：教育社會學題，錯的按收藏",W],["兒發","阿摩：兒童發展與輔導 20 題",W]]],
-["打底","《班級經營》＋輔導原理",[["理念","讀《班級經營》",H],["兒發","讀輔導原理與諮商理論（雲端沒有，要另外找教材）",H],["數學","第四單元：看觀念＋練習",H],["兒發","阿摩：輔導相關題",W]]],
+["打底","《課程發展》下半（上半已讀完）",[["課程","讀完《課程發展》下半，看圖像化重點就好，不用做筆記",H],["數學","普通數學 Ch1 壹～肆（p.1–13）：整數、分數、質數、因倍數，看觀念＋做例題",H],["課程","阿摩：課程教學與評量題 10 題",W],["國文","阿摩：國文考古題，有空就寫 10 題",W]]],
+["打底","教學原理與評量",[["課程","讀教學原理與評量（雲端沒有，要另外找教材）",H],["數學","週六：Ch1 伍～捌（p.14–23）：質因數、指數、四則、百分率",H],["課程","阿摩：課程教學與評量題，錯的按收藏",W],["國文","阿摩：國文 10 題 × 2 次",W],["數學","週日：Ch1 玖～拾貳（p.24–36）：速率、比例、數量關係",H]]],
+["打底","《教育哲學》上半",[["理念","讀《教育哲學》前半，看圖像化重點就好",H],["數學","週日：Ch1 實戰演練後半（p.59–80），先寫單數題",H],["理念","阿摩：教育哲學相關題 10 題",W],["兒發","阿摩：兒童發展與輔導 20 題，讓教心保溫",W],["數學","週六：Ch1 實戰演練前半（p.37–58），先寫單數題",H]]],
+["打底","《教育哲學》下半（跨年週，量少一點）",[["理念","讀完《教育哲學》",H],["數學","週六：Ch2 壹～參（p.81–89）：未知數、一元一次、聯立方程式",H],["理念","阿摩：教育哲學題，錯的按收藏",W],["數學","週日：Ch2 肆～伍（p.90–99）：坐標與直線、函數與圖形",H]]],
+["打底","《教育社會學》上半",[["理念","讀《教育社會學》前半",H],["數學","週六：Ch2 陸～柒（p.100–106）：不等式、乘法公式與多項式",H],["理念","阿摩：教育社會學題",W],["國文","阿摩：國文 10 題 × 2 次",W],["數學","週日：Ch2 捌～玖（p.107–116）：平方根與勾股、因式分解",H]]],
+["打底","《教育社會學》下半",[["理念","讀完《教育社會學》",H],["數學","週六：Ch2 拾～拾壹（p.117–128）：一元二次方程式、二次函數",H],["理念","阿摩：教育社會學題，錯的按收藏",W],["兒發","阿摩：兒童發展與輔導 20 題",W],["數學","週日：Ch2 實戰演練前半（p.129–155），先寫單數題",H]]],
+["打底","《班級經營》＋輔導原理",[["理念","讀《班級經營》",H],["兒發","讀輔導原理與諮商理論（雲端沒有，要另外找教材）",H],["數學","週六：Ch2 實戰演練後半（p.156–182），先寫單數題",H],["兒發","阿摩：輔導相關題",W],["數學","週日：Ch3 壹～貳（p.183–191）：簡單幾何圖形、周長與面積",H]]],
 ["打底","全科診斷週",[["全科","週六：照考試時間寫最近一年的考古題，五科都寫",H],["全科","週日：在阿摩對答案、看詳解，錯題按收藏，找出最弱的科目",H],["理念","用手機翻《教育相關效應》，一天看幾個效應就好",W]]],
 ["過年","春節輕量週（2/5 除夕）",[["全科","有空就在阿摩重寫收藏的錯題，沒空就好好過年",W]]]
 ];
+const MATHQ=["Ch3 參～陸（p.192–208）：表面積體積、角度與三角形、對稱平行四邊形、相似形","Ch3 柒～捌（p.209–224）：圓形、幾何證明","Ch3 實戰演練（p.225–274），只寫單數題","Ch4 壹～參（p.275–291）：資料整理、統計圖表、統計量","Ch4 肆～伍＋實戰演練（p.292–317）：機率、抽樣，實戰寫單數題","教材教法 Ch1 數學領域教材（p.318–344），看重點就好","教材教法 Ch2 兒童數學概念（p.345–389），特別看「兒童容易迷思的概念」","教材教法 Ch3 數學教學與評量（p.390–434），看重點就好"];
 const EXTRA=[["兒發","阿摩：刷輔導理論題"],["課程","阿摩：刷評量相關題"],["理念","滑一下近一年的教育新聞標題（申論可能考）"],["數學","最弱的數學單元回書本重看例題"],["兒發","阿摩：刷兒童發展理論題"],["課程","阿摩：刷課程與教學題"],["理念","阿摩：刷教育法規題"],["數學","寫通關寶典書末的歷屆試題"]];
-for(let n=1;n<=8;n++)PLAN.push(["考古題","第 "+n+" 份考古題",[["全科","週六：計時寫第 "+n+" 份考古題（從最近一年往前寫）",H],["全科","週日：對答案、看阿摩詳解，錯題收藏；錯最多的那科回書本查",H],n%2?["國文","作文 1 篇，照考試時間寫",H]:["理念","練 1 題申論，只寫架構：定義 → 理論 → 實務 → 結論",H],["全科","阿摩：重寫收藏的錯題",W],EXTRA[n-1].concat(W)]]);
+for(let n=1;n<=8;n++)PLAN.push(["考古題","第 "+n+" 份考古題",[["全科","週六：計時寫第 "+n+" 份考古題（從最近一年往前寫）",H],["全科","週日：對答案、看阿摩詳解，錯題收藏；錯最多的那科回書本查",H],n%2?["國文","作文 1 篇，照考試時間寫",H]:["理念","練 1 題申論，只寫架構：定義 → 理論 → 實務 → 結論",H],["全科","阿摩：重寫收藏的錯題",W],EXTRA[n-1].concat(W),["數學","週日：對完答案後，數學 "+MATHQ[n-1],H]]]);
 PLAN[9][2].push(["全科","提醒：今天買阿摩 VIP 90 天（$380），可以用到五月初，考古題階段刷題比較順",W,0]);
 PLAN[16][2].push(["全科","簡章通常三月底公告：下載簡章，把網頁上的考試日期改成正式日期",W]);
 PLAN.push(
@@ -468,7 +469,8 @@ function dayItems(a){
 }
 const wkStat=w=>{const all=base(w).flat();return[all.filter(x=>S.done[x.k]).length,all.length]};
 const wkDone=w=>{const [d,t]=wkStat(w);return d===t?PLAN[w][2].length:d};
-const overdue=()=>{const ta=todayAbs();return Object.values(ITEM).filter(x=>!S.done[x.k]&&where(x)<ta)};
+const must=x=>x.w===H||x.r;
+const overdue=()=>{const ta=todayAbs();return Object.values(ITEM).filter(x=>must(x)&&!S.done[x.k]&&where(x)<ta)};
 const CK='<svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="#3a3533" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const md=d=>(d.getMonth()+1)+"/"+d.getDate();
 function renderPlan(){
@@ -478,15 +480,15 @@ function renderPlan(){
   $("ptitle").textContent=P[1];
   $("pmeter").style.width=dn/tot*100+"%";
   $("pcount").textContent=dn===tot?"這週任務全部完成，太厲害了！":`這週完成 ${dn} / ${tot} 項`;
-  $("dtabs").innerHTML=[0,1,2,3,4,5,6].map(d=>{const a=pw*7+d,L=dayItems(a),dt=absDate(a),k=ymd(dt),ok=L.length&&L.every(x=>S.done[x.k]),isT=a===ta,late=a<ta&&L.some(x=>!S.done[x.k]);
+  $("dtabs").innerHTML=[0,1,2,3,4,5,6].map(d=>{const a=pw*7+d,L=dayItems(a),dt=absDate(a),k=ymd(dt),ok=L.length&&L.every(x=>S.done[x.k]),isT=a===ta,late=a<ta&&L.some(x=>must(x)&&!S.done[x.k]);
     return`<button type="button" role="tab" aria-selected="${d===pd}" data-d="${d}" class="${d===pd?"sel":""}${isT?" cur":""}${ok?" ok":""}"><b>${isT?"今天":"週"+DN[d]}</b><span>${md(dt)}</span><em>${ok?"完成":late?"沒做完":m[k]?m[k]+" 分":d>4?"假日":""}</em></button>`}).join("");
   const a=pw*7+pd,L=dayItems(a),dt=absDate(a),k=ymd(dt);
   $("dhead").textContent=`${md(dt)}（${DN[pd]}）${pd>4?"假日：整段時間讀書":"平日：零碎時間，手機刷題就好"}${m[k]?` · 這天已記錄 ${m[k]} 分鐘`:""}`;
   const od=overdue();
   $("overdue").hidden=!(a===ta&&od.length);
-  $("odtxt").textContent=`之前還有 ${od.length} 項沒做完`;
+  $("odtxt").textContent=`之前還有 ${od.length} 項重要任務沒做完`;
   $("tasks").innerHTML=L.length?L.map(x=>{const d=S.done[x.k],mv=x.k in S.moved?`<span class="mv">從 ${md(absDate(x.od))} 順延過來</span>`:"";
-    let h=`<li class="${d?"done":""}${x.r?" rem":""}" data-k="${x.k}" role="checkbox" aria-checked="${!!d}" tabindex="0"><span class="box">${d?CK:""}</span><span class="tag" style="background:${TAGC[x.g]}">${x.g}</span><span class="tx">${esc(x.t)}<small>${x.w===H?"假日時段":"零碎時間（手機就能做）"}</small>${mv}</span>${a<MAXA?`<button type="button" class="pp" data-pp="${x.k}">順延到明天</button>`:""}</li>`;
+    let h=`<li class="${d?"done":""}${x.r?" rem":""}" data-k="${x.k}" role="checkbox" aria-checked="${!!d}" tabindex="0"><span class="box">${d?CK:""}</span><span class="tag" style="background:${TAGC[x.g]}">${x.g}</span><span class="tx">${esc(x.t)}<small>${x.w===H?"假日時段":x.r?"提醒":a<ta&&!d?"零碎任務：過了就算了，不用補":"零碎時間（手機就能做）"}</small>${mv}</span>${a<MAXA?`<button type="button" class="pp" data-pp="${x.k}">順延到明天</button>`:""}</li>`;
     if(logq===x.k&&d){const sj=SUBMAP[x.g];h+=`<li class="logq" data-q="${x.k}"><span>順便記錄時間？</span><select id="qs" aria-label="科目">${subjects().map(s=>`<option${s===sj?" selected":""}>${esc(s)}</option>`).join("")}</select><input id="qm" type="number" min="1" max="900" placeholder="分鐘" aria-label="讀了幾分鐘"><button type="button" id="qok">蓋章</button><button type="button" id="qno">略過</button></li>`}
     return h}).join(""):'<li class="free"><span class="tx">這天是彈性日：休息，或補前幾天沒做完的進度。</span></li>';
   {const dt=$("dtabs"),sb=dt.querySelector(".sel");if(sb&&dt.scrollWidth>dt.clientWidth)dt.scrollLeft=Math.max(0,sb.offsetLeft-dt.offsetLeft-60)}
@@ -599,6 +601,21 @@ $("cheer").textContent=CHEERS[new Date().getDate()%CHEERS.length];
 all();
 setInterval(()=>{if($("fd").value<today()&&!document.activeElement.matches("input"))$("fd").value=today();renderBoard()},60000);
 
+// cloud sync
+(async()=>{
+  if(!window.claude||!claude.use)return;
+  try{
+    const [d,u]=await Promise.all([claude.use("db"),claude.use("user")]);
+    if(!d||!u)return;
+    const id=await u.id();if(!id)return;
+    db=d;docRef=db.collection("data/users/"+id).doc("tqa");
+    const snap=await docRef.get();
+    const data=snap&&(snap.data?snap.data():snap);
+    if(data&&data.state){const r=JSON.parse(data.state);if(r&&Array.isArray(r.logs)&&(r.logs.length+Object.keys(r.done||{}).length+(r.exams||[]).length>=S.logs.length+Object.keys(S.done).length+S.exams.length||!S.logs.length)){S=Object.assign(S,r);mig();try{localStorage.setItem("tqa-log",JSON.stringify(S))}catch(e){}all()}else save()}
+    else if(S.logs.length)save();
+    $("savestate").textContent="已連上雲端，紀錄會跟著你的帳號，換裝置也看得到。";
+  }catch(e){$("savestate").textContent="目前只存在這台裝置的瀏覽器裡。"}
+})();
 }
 </script>
 </body>
